@@ -1,0 +1,77 @@
+👨‍💻 Step-by-step Real Company Workflow
+=======================================
+🟢 Step 1: Project Setup (Done once)
+=> A senior dev or tech lead creates repo:
+1. main → protected branch
+2. CI/CD setup (auto testing)
+3. branch rules enabled
+
+🟡 Step 2: Developer starts work
+=> Developer pulls latest code:
+git checkout main
+git pull origin main
+
+🟡 Step 3: Create feature branch
+Real naming convention:
+git checkout -b feature/login-api  or
+feature/bugfix-calculator-divide-zero
+
+🟡 Step 4: Work locally
+Developer writes code:
+Example: add login API, fix bug, add calculator feature
+
+🟡 Step 5: Commit in small chunks
+Companies DON’T do one big commit.
+
+They do:
+git add .
+git commit -m "Add login endpoint structure"
+git commit -m "Add validation for login input"
+
+🟡 Step 6: Push branch
+git push origin feature/login-api
+
+🔵 Step 7: Open Pull Request (PR) - On GitHub UI
+feature/login-api → main
+PR includes:
+1. What changed
+2. Why changed
+3. Screenshots (if UI)
+4. Test results
+
+🟣 Step 8: CI/CD Pipeline Runs Automatically
+This is where companies differ from beginners. When PR is created:
+✔ Build runs
+✔ Unit tests run
+✔ Linting runs
+✔ Security scan runs
+If anything fails: ❌ PR blocked
+
+🟠 Step 9: Code Review (VERY IMPORTANT)
+Other developers review:
+They check:
+1. Code quality
+2. Performance
+3. Security
+4. Naming conventions
+5. Logic correctness
+They comment like Example: "Please handle divide-by-zero case" or "Can we simplify this function?"
+
+🟢 Step 10: Fix review comments
+Developer updates code:
+
+git add .
+git commit -m "Fix review comments"
+git push origin feature/login-api
+PR updates automatically.
+                
+🟢 Step 11: Approval + Merge
+Once approved:
+✔ Approved
+✔ Tests passed
+Then, 👉 Merge Pull Request
+
+🔴 Step 12: Delete branch
+After merge:
+git branch -d feature/login-api
+git push origin --delete feature/login-api
