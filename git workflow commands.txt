@@ -1,0 +1,129 @@
+Scenario 1: Create a New Project Locally and Push to GitHub - Developer 1
+=========================================================================
+Step 1: Create Project Folder
+mkdir calculator-app
+cd calculator-app
+
+=> Create your Python file inside the folder
+
+Step 2: Initialize Git Repository - Inside the project folder
+git init
+This creates a hidden .git folder
+Verify:
+git status
+
+Step 3: Add Files to Git Staging Area
+git add . or
+git add calculator.py
+
+Step 4: Commit the Changes
+git commit -m "Initial calculator application"
+
+Step 5: Create Repository in GitHub
+Create a new repository: calculator-app
+
+Step 6: Connect Local Repo to GitHub
+git remote add origin https://github.com/karvjnz/calculator-app.git
+Verify:
+git remote -v
+
+Step 7: Rename Branch to Main
+git branch -M main
+
+Step 8: Push to GitHub
+git push -u origin main
+
+=================================================================
+Scenario 2: Another Developer Wants to Add Features - Developer 2
+=================================================================
+Step 1: Clone Repository
+git clone https://github.com/karvjnz/calculator-app.git
+cd calculator-app
+git branch
+Output: * main
+
+git checkout main
+git pull origin main
+
+Create new branch:
+git checkout -b feature/add-multiplication  or
+git switch -c feature/add-multiplication
+
+Step 2: Make Changes to the python file, update by adding some new features
+
+Step 3: Commit Changes
+git add .
+git commit -m "Added multiplication and division features"
+
+Step 4: Push Feature Branch
+git push origin feature/add-multiplication
+
+Now GitHub contains:
+main
+feature/add-multiplication
+
+Step 5: Create Pull Request (PR) GitHub UI
+In GitHub: feature/add-multiplication => Pull Request => main, click: Compare & Pull Request => Create Pull Request
+
+Step 6: Code Review
+Step 7: Merge Pull Request
+
+Step 8: Delete Feature Branch
+After merge:
+git branch -d feature/add-multiplication
+
+Delete remote branch:
+git push origin --delete feature/add-multiplication
+
+
+Real Team Workflow
+==================
+Imagine 4 developers:
+
+main
+ |
+ +---- feature-login
+ |
+ +---- feature-payment
+ |
+ +---- feature-search
+ |
+ +---- feature-profile
+
+========================================================================================
+Each developer:
+===============
+1. Creates branch
+2. Develops feature
+3. Pushes branch
+4. Creates Pull Request
+5. Gets review
+6. Merges into main
+
+This avoids conflicts and protects production code.
+
+========================================================================================
+Complete GitHub Flow Diagram
+========================================================================================
+Developer A: Create Project --> git init --> git add . --> git commit --> git push origin main
+Developer B: clone --> git clone repo --> git checkout -b feature-x --> Make Changes to code file --> git add . --> git commit --> git push origin feature-x --> Create Pull Request --> Review & Approve --> Merge into main --> Delete feature branch
+
+
+Git Commands Cheat Sheet
+=========================
+Task                Command
+----------------------------
+Initialize Repo	    git init
+Check Status	      git status
+Add Files	          git add .
+Commit	            git commit -m "message"
+View History	      git log --oneline
+Create Branch	      git checkout -b branch-name
+Switch Branch	      git checkout branch-name
+Pull Latest Changes	git pull origin main
+Push Branch	        git push origin branch-name
+Clone Repo	        git clone <repo-url>
+Merge Branch	      git merge branch-name
+Delete Branch	      git branch -d branch-name
+
+
